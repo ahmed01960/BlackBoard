@@ -1,6 +1,6 @@
 // غيّر رقم النسخة كل ما ترفع index.html جديد عشان الكاش القديم يتمسح
-const V = 'whiteboard-v1';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
+const V = 'whiteboard-v6';
+const FILES = ['./', './index.html', './help.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
