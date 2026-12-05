@@ -47,6 +47,9 @@ button{transition:transform .12s,background .2s,border-color .2s}
 .vr{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px}.vr input{padding:0;border:0;background:none;flex:1;accent-color:var(--ac)}
 #top .gp{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:3px;pointer-events:auto;box-shadow:0 4px 14px rgba(0,0,0,.25)}#top .gp button{border:0;background:transparent;box-shadow:none;border-radius:13px}#top .gp button:active{background:var(--card2)}
 .dt{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}.dt.on{border-color:var(--ac)}#m4 .vl{margin-inline-start:8px;min-width:40px;text-align:end}#sM h3{touch-action:none;text-align:center;cursor:grab}#sM h3:before{content:"";display:block;width:40px;height:4px;border-radius:2px;background:var(--line);margin:0 auto 8px}
+.hide{display:none!important}.gr{display:flex;flex-direction:column;gap:8px;animation:fd .2s}
+.mhd{position:sticky;top:-16px;z-index:2;background:var(--bg);display:flex;flex-direction:column;gap:8px;padding-bottom:8px;margin-bottom:4px}
+.mtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.mtabs button{flex:none;min-height:38px;border-radius:19px;padding:0 16px;box-shadow:none;background:var(--card)}.mtabs button.on{background:var(--ac);color:#06142b;border-color:transparent;font-weight:700}
 html.nm *{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
@@ -87,12 +90,13 @@ html.nm *{animation:none!important;transition:none!important}
 <button class="pri" id="add" data-i="plus">مربع</button></div></div>
 <div class="sh" id="sE"><div><input id="et" placeholder="العنوان"><textarea id="eb" placeholder="اكتب التفاصيل هنا..."></textarea><button id="ek">＋ مهمة (☐)</button><div class="row"><button id="ei" data-i="img">صورة</button><button id="ex">حذف الصورة</button></div><button class="pri" id="ok">تم</button></div></div>
 <div class="sh" id="sB"><div><h3>السبورات</h3><input id="bn" aria-label="اسم السبورة"><button id="nb" data-i="plus">سبورة جديدة</button><div id="bl" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
-<div class="sh" id="sM"><div><h3>الإعدادات</h3>
-<div class="mh">السبورة</div><div class="mg"><button class="mt" id="m6" data-i="srch">بحث</button><button class="mt" id="m9" data-i="note">ملاحظة سريعة</button><button class="mt" id="m7" data-i="multi">تحديد بالمستطيل</button><button class="mt" id="m14" data-i="play">عرض الشاشات</button><button class="mt" id="m15" data-i="shapes">قوالب شاشات</button></div>
-<div class="mh">الملفات</div><div class="mg"><button class="mt" id="m1" data-i="img">تصدير صورة / SVG</button><button class="mt" id="m2" data-i="save">نسخة احتياطية</button><button class="mt" id="m3" data-i="load">استيراد نسخة</button><button class="mt" id="m10" style="display:none" data-i="up">تثبيت التطبيق</button></div>
-<div class="mh">المظهر والعرض</div><button class="tg" id="m4"></button><button class="tg" id="m8"></button><button class="tg" id="m5"></button><button class="tg" id="mz"></button><button class="tg" id="mo"></button>
-<div class="mh">الصوت</div><button class="tg" id="m12"></button><label class="vr"><span>مستوى الصوت</span><input type="range" id="mv" min="0" max="1" step=".1"></label>
-<div class="mh">مساعدة</div><div class="mg"><button class="mt" id="m13" data-i="open">دليل الاستخدام</button><button class="mt" id="m11" data-i="flag">الاختصارات</button></div></div></div>
+<div class="sh" id="sM"><div><div class="mhd"><h3>الإعدادات</h3><input id="msq" type="search" placeholder="ابحث في الإعدادات..." aria-label="بحث في الإعدادات" autocomplete="off"><div class="mtabs" id="mtb"><button data-g="b" class="on">السبورة</button><button data-g="f">الملفات</button><button data-g="v">المظهر</button><button data-g="s">الصوت</button><button data-g="h">مساعدة</button></div></div>
+<div class="gr" data-g="b"><div class="mg"><button class="mt" id="m6" data-i="srch">بحث</button><button class="mt" id="m9" data-i="note">ملاحظة سريعة</button><button class="mt" id="m7" data-i="multi">تحديد بالمستطيل</button><button class="mt" id="m14" data-i="play">عرض الشاشات</button><button class="mt" id="m15" data-i="shapes">قوالب شاشات</button></div></div>
+<div class="gr hide" data-g="f"><div class="mg"><button class="mt" id="m1" data-i="img">تصدير صورة / SVG</button><button class="mt" id="m2" data-i="save">نسخة احتياطية</button><button class="mt" id="m3" data-i="load">استيراد نسخة</button><button class="mt" id="m10" style="display:none" data-i="up">تثبيت التطبيق</button></div></div>
+<div class="gr hide" data-g="v"><button class="tg" id="m4"></button><button class="tg" id="m8"></button><button class="tg" id="m5"></button><button class="tg" id="mz"></button><button class="tg" id="mo"></button></div>
+<div class="gr hide" data-g="s"><button class="tg" id="m12"></button><label class="vr"><span>مستوى الصوت</span><input type="range" id="mv" min="0" max="1" step=".1"></label></div>
+<div class="gr hide" data-g="h"><div class="mg"><button class="mt" id="m13" data-i="open">دليل الاستخدام</button><button class="mt" id="m11" data-i="flag">الاختصارات</button></div></div>
+<p id="mnr" class="hide" style="text-align:center;color:var(--mut);margin:16px 0">مفيش نتائج، جرّب كلمة تانية.</p></div></div>
 <div class="sh" id="sQ"><div><button id="q1" class="pri">مربع هنا</button><button id="q2">ملاحظة هنا</button><button id="q3">إطار هنا</button><button id="q4">لصق هنا</button><button id="q5">قالب شاشة هنا</button></div></div>
 <div class="sh" id="sT"><div><h3>قوالب شاشات</h3><div id="tl" style="display:flex;flex-direction:column;gap:8px"></div></div></div>
 <div id="pr" style="display:none;position:fixed;inset:0;z-index:8;background:var(--bg);flex-direction:column;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 8px calc(8px + env(safe-area-inset-bottom))">
@@ -375,6 +379,13 @@ const sm=$('#sM>div'),hd=sm.querySelector('h3');let y0=null;
 hd.onpointerdown=e=>{y0=e.clientY;hd.setPointerCapture(e.pointerId);sm.style.transition='none'};
 hd.onpointermove=e=>{if(y0!=null)sm.style.transform='translateY('+Math.max(0,e.clientY-y0)+'px)'};
 hd.onpointerup=hd.onpointercancel=e=>{if(y0==null)return;const d=e.clientY-y0;y0=null;sm.style.transition='transform .2s';sm.style.transform='';if(d>80)closeS($('#sM'))};
+const MI='.mt,.tg,.vr';let mT='b';
+function mTab(t){mT=t;document.querySelectorAll('#sM .gr').forEach(g=>g.classList.toggle('hide',g.dataset.g!==t));document.querySelectorAll('#mtb button').forEach(b=>b.classList.toggle('on',b.dataset.g===t))}
+document.querySelectorAll('#mtb button').forEach(b=>b.onclick=()=>{$('#msq').value='';mFind();mTab(b.dataset.g);snd('tap')});
+function mFind(){const N=x=>x.toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه'),KW={m12:'صوت كتم صامت',mz:'تكبير تصغير مؤشر هدف',mo:'حركه تحريك انيميشن',m4:'ثيم مظهر لون داكن فاتح',m8:'محاذاه خطوط',m5:'شبكه التقاط',m1:'تصدير صوره pdf png',m2:'json حفظ باك اب',m3:'استيراد json'},q=N($('#msq').value.trim());if(!q){document.querySelectorAll('#sM '+MI).forEach(i=>i.classList.remove('hide'));mTab(mT);$('#mnr').classList.add('hide');return}
+ let any=0;document.querySelectorAll('#sM .gr').forEach(g=>{let h=0;g.querySelectorAll(MI).forEach(i=>{const m=N(i.textContent+' '+(KW[i.id]||'')).includes(q);i.classList.toggle('hide',!m);if(m&&i.style.display!=='none')h=1});g.classList.toggle('hide',!h);any|=h});
+ document.querySelectorAll('#mtb button').forEach(b=>b.classList.remove('on'));$('#mnr').classList.toggle('hide',!!any)}
+$('#msq').oninput=mFind;$('#mn').addEventListener('click',()=>{$('#msq').value='';mFind();mTab('b')});
 /* ===== نوافذ ===== */
 const sheet=(s,on)=>{snd(on?'open':'close');$(s).classList.toggle('on',!!on)},closeS=s=>{if(s.classList.contains('on'))snd('close');s.classList.remove('on');edC=null};
 document.querySelectorAll('.sh').forEach(s=>{let d=0;s.onpointerdown=e=>d=e.target===s;s.onclick=e=>{if(d&&e.target===s)closeS(s);d=0}});$('#ok').onclick=()=>closeS($('#sE'));
